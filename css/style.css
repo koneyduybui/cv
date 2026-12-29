@@ -158,18 +158,20 @@ html[lang="en"] [data-l="vi"], html[lang="vi"] [data-l="en"] { display: none; }
   top: 0;
   background: var(--white);
   border-bottom: 1px solid var(--rule);
-  font-size: 0.875rem;
+  font-size: 1rem;
   overflow-wrap: normal;
 }
 .header-row { display: flex; align-items: center; gap: 8px; min-height: calc(var(--header) - 1px); }
 .brand {
   display: flex;
   align-items: center;
+  min-width: 44px;
   min-height: 44px;
   margin-right: auto;
-  color: var(--ink);
-  font-size: 1rem;
-  font-weight: 600;
+  color: var(--navy);
+  font-family: var(--heading);
+  font-size: 1.75rem;
+  font-weight: 700;
   line-height: 1.2;
   text-decoration: none;
 }
@@ -206,7 +208,7 @@ html:not(.js) .lang-switch, html:not(.js) .menu-button { display: none; }
 /* nav có hai bản để thứ tự Tab luôn khớp thứ tự nhìn; mỗi khổ màn hình chỉ hiện một bản. */
 @media (max-width: 63.99em) {
   .site-nav { display: none; }
-  .site-menu { font-size: 1rem; }
+  .site-menu { font-size: 1.125rem; }
   .site-menu a { display: flex; align-items: center; min-height: 48px; color: var(--ink); }
   .site-menu li { border-bottom: 1px solid var(--rule); }
   .site-menu a[aria-current] { box-shadow: inset 3px 0 var(--yellow); padding-left: 12px; }
@@ -420,13 +422,22 @@ html[lang="en"] .skill-row ul[data-l="vi"], html[lang="vi"] .skill-row ul[data-l
 .contact .button { width: 100%; }
 
 @media (hover: hover) {
-  .site-nav a:hover, .site-menu nav a:hover, .contact-list a:hover .contact-value { text-decoration: underline; text-underline-offset: 4px; }
+  .brand:hover { color: var(--link); }
+  .site-nav a:hover { color: var(--link); }
+  .site-nav a:hover::after { transform: scaleX(1); }
+  .site-menu a:hover, .menu-button:hover, .lang-switch button[aria-pressed="false"]:hover { background: var(--paper); }
+  .header-download:hover { background: var(--link); }
+  .contact-list a:hover .contact-value { text-decoration: underline; text-underline-offset: 4px; }
   .button-primary:hover { background: var(--paper); }
   .hero-links a:hover { text-decoration-thickness: 2px; }
   .motion-button:hover { color: var(--paper); }
   .button-outline:hover { background: var(--paper); color: var(--navy); }
   .project-link:hover { color: var(--navy); }
 }
+
+/* Lúc đang bấm; đặt sau :hover để thắng. */
+.site-menu a:active, .menu-button:active, .lang-switch button[aria-pressed="false"]:active { background: var(--yellow); }
+.brand:active, .site-nav a:active, .menu-button:active, .lang-switch button:active, .header-download:active { transform: scale(0.94); }
 
 /* ---------- Từ 640px ---------- */
 
@@ -458,8 +469,10 @@ html[lang="en"] .skill-row ul[data-l="vi"], html[lang="vi"] .skill-row ul[data-l
   .header-row { gap: 16px; }
   .site-nav { margin-right: 8px; }
   .site-nav ul { display: flex; gap: 20px; }
-  .site-nav a { display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 63px; color: var(--ink); border-block: 3px solid transparent; }
+  .site-nav a { position: relative; display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 63px; color: var(--ink); border-block: 3px solid transparent; }
   .site-nav a[aria-current] { border-bottom-color: var(--yellow); }
+  /* Gạch chân chạy ra từ giữa khi di chuột, đè đúng lên viền dưới. */
+  .site-nav a::after { content: ""; position: absolute; inset: auto 0 -3px; height: 3px; background: var(--yellow); transform: scaleX(0); }
   .header-download {
     display: inline-flex;
     align-items: center;
@@ -551,6 +564,8 @@ html[lang="en"] .skill-row ul[data-l="vi"], html[lang="vi"] .skill-row ul[data-l
   /* js/main.js bật sau khi trang và font tải xong, để lần nhảy tới #mục lúc mở trang là tức thì. */
   html.smooth { scroll-behavior: smooth; }
   .stage canvas, .stage-still { transition: opacity 400ms; }
+  .site-header :is(a, button) { transition: color 150ms, background-color 150ms, transform 120ms; }
+  .site-nav a::after { transition: transform 200ms ease-out; }
 }
 
 /* ---------- Tương phản cao (forced-colors) ---------- */
@@ -563,6 +578,7 @@ html[lang="en"] .skill-row ul[data-l="vi"], html[lang="vi"] .skill-row ul[data-l
     color: HighlightText;
   }
   .site-nav a { border-block-color: Canvas; }
+  .site-nav a::after { background: Highlight; }
   .site-nav a[aria-current] { border-bottom-color: Highlight; }
   .site-menu a[aria-current] { border-left: 6px solid Highlight; }
   .bullets li::before, .skill-row li::before, .section h2::before,
