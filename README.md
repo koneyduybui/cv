@@ -128,6 +128,7 @@ npm test
 | `js/main.js` | Đổi ngôn ngữ, menu, thẻ dự án, khởi động cảnh 3D |
 | `js/i18n.js`, `js/projects.js` | Logic thuần, có test |
 | `js/scene.js`, `js/fit.js` | Cảnh 3D và cách căn camera (`fit.js` có test) |
+| `js/avatar.js` | Nhân vật 3D đứng giữa băng chuyền (màu áo, tóc, kính ở đầu file) |
 | `assets/` | PDF, font, hình tĩnh thay cho 3D, hình chia sẻ, biểu tượng tab |
 | `vendor/` | Three.js 0.185.1 (giấy phép MIT) |
 

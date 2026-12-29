@@ -26,6 +26,7 @@ import {
   Vector3,
   WebGLRenderer,
 } from "../vendor/three.module.min.js";
+import { AVATAR_OUTLINE, createAvatar } from "./avatar.js";
 import { fitCamera, spreadYaw } from "./fit.js";
 
 const DESKTOP = { rail: 160, railSides: 5, slats: 72, bags: 18, nodes: 7, chords: [[0, 3], [2, 5], [4, 0]], maxDpr: 2 };
@@ -151,6 +152,9 @@ export function createScene({ canvas, context, compact, hero, reduced, onFreeze,
   );
   const nodes = instanced(new OctahedronGeometry(0.22), flat(0xffffff), config.nodes);
 
+  const avatar = createAvatar();
+  world.add(avatar.group);
+
   const yellow = new Color(COLOR.yellow);
   const nodeColor = new Color(COLOR.node);
   const linkColor = new Color(COLOR.link);
@@ -179,7 +183,7 @@ export function createScene({ canvas, context, compact, hero, reduced, onFreeze,
   linkGeometry.setAttribute("color", linkColors);
   world.add(new LineSegments(linkGeometry, new LineBasicMaterial({ vertexColors: true })));
 
-  // Đường bao để căn camera: mép ray, đỉnh các kiện và nút mạng lúc phóng to nhất.
+  // Đường bao để căn camera: mép ray, đỉnh các kiện, nút mạng lúc phóng to nhất và nhân vật.
   const outline = nodePoints.map(({ point }) => ({ x: point.x, y: point.y, z: point.z, r: 0.22 * (1 + HOVER_GROWTH) }));
   for (let i = 0; i < FRAMES; i += FRAMES / 36) {
     const { position: center, side, normal } = frames[i];
@@ -188,6 +192,7 @@ export function createScene({ canvas, context, compact, hero, reduced, onFreeze,
       outline.push({ x, y, z, r: 0 });
     }
   }
+  outline.push(...AVATAR_OUTLINE);
   const fitPoints = spreadYaw(outline, rad(SWAY + POINTER_YAW));
 
   /* ----- Trạng thái ----- */
@@ -251,6 +256,7 @@ export function createScene({ canvas, context, compact, hero, reduced, onFreeze,
     view.yaw += ((pointer.inside ? pointer.x : 0) * rad(POINTER_YAW) - view.yaw) * ease;
     view.pitch += ((pointer.inside ? pointer.y : 0) * rad(POINTER_PITCH) - view.pitch) * ease;
     world.rotation.y = view.yaw + rad(SWAY) * Math.sin((clock / YAW_SECONDS) * Math.PI * 2);
+    avatar.update(clock);
     const elevation = rad(MathUtils.lerp(24, 55, view.progress)) + view.pitch;
     const { distance, lift } = fitCamera(fitPoints, elevation, tanH, tanV);
     const sin = Math.sin(elevation);
