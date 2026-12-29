@@ -28,6 +28,30 @@ export function readLang(getStorage) {
   }
 }
 
+// Ngôn ngữ ghi trên URL (?lang=vi, ?lang=en); giá trị khác coi như không có.
+export function langFromSearch(search) {
+  const value = new URLSearchParams(search).get("lang");
+  return value === "vi" || value === "en" ? value : null;
+}
+
+// Ngôn ngữ mà địa chỉ thể hiện: không ghi gì là tiếng Anh, khớp urlForLang.
+export function langOfUrl(search) {
+  return langFromSearch(search) ?? "en";
+}
+
+// URL thắng lựa chọn đã lưu, nhưng không ghi đè nó.
+export function initialLang(search, getStorage) {
+  return langFromSearch(search) ?? readLang(getStorage);
+}
+
+// Địa chỉ để chép gửi đi đúng ngôn ngữ: tiếng Việt có ?lang=vi, tiếng Anh là mặc định nên bỏ tham số.
+export function urlForLang(href, lang) {
+  const url = new URL(href);
+  if (lang === "vi") url.searchParams.set("lang", "vi");
+  else url.searchParams.delete("lang");
+  return url.href;
+}
+
 export function saveLang(getStorage, lang) {
   try {
     getStorage().setItem(LANG_KEY, pickLang(lang));

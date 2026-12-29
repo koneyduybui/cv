@@ -1,4 +1,4 @@
-import { STRINGS, readLang, saveLang } from "./i18n.js";
+import { STRINGS, initialLang, langOfUrl, saveLang, urlForLang } from "./i18n.js";
 import { loadProjects, pickText } from "./projects.js";
 
 const root = document.documentElement;
@@ -9,7 +9,7 @@ const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 /* ---------- Ngôn ngữ ---------- */
 
-let lang = readLang(getStorage);
+let lang = initialLang(location.search, getStorage);
 let projects = null;
 
 function applyLang() {
@@ -35,11 +35,17 @@ for (const button of $$("[data-set-lang]")) {
     const restore = holdPosition();
     lang = button.dataset.setLang;
     saveLang(getStorage, lang);
+    history.replaceState(history.state, "", urlForLang(location.href, lang));
     applyLang();
     restore();
     updateScroll();
   });
 }
+
+// Back và Forward trả lại địa chỉ cũ, có thể ghi ngôn ngữ khác với ngôn ngữ đang hiện.
+addEventListener("popstate", () => {
+  if (langOfUrl(location.search) !== lang) history.replaceState(history.state, "", urlForLang(location.href, lang));
+});
 
 /* ---------- Giữ chỗ đang đọc khi đổi ngôn ngữ ---------- */
 
@@ -137,7 +143,9 @@ function projectCard(project) {
 
 function renderProjects() {
   $("#project-list").replaceChildren(...projects.map(projectCard));
-  $("#project-area").dataset.state = projects.length ? "ready" : "empty";
+  // Không có dự án hợp lệ thì ẩn cả mục, kéo theo chấm trên đường tuyến, và link ở hai nav.
+  $("#projects").hidden = !projects.length;
+  for (const link of $$('a[href="#projects"]')) link.parentElement.hidden = !projects.length;
 }
 
 /* ---------- Menu điện thoại ---------- */
@@ -172,27 +180,25 @@ for (const type of ["pointerdown", "focusin"]) {
 /* ---------- Mục đang xem và đường tuyến ---------- */
 
 const navLinks = $$(".site-nav a, #site-menu nav a");
-const navSections = $$(".site-nav a").map((link) => $(link.getAttribute("href")));
 const route = $("#route");
 const routeTag = $("#route-tag");
 const routeStops = $$(".route-stop");
+const isVisible = (element) => element.getClientRects().length > 0;
 
 function updateScroll() {
   const line = innerHeight * 0.4;
   const atEnd = scrollY + innerHeight >= root.scrollHeight - 2;
-  let current = -1;
-  navSections.forEach((section, index) => {
-    if (section.getBoundingClientRect().top <= line) current = index;
-  });
-  if (atEnd) current = navSections.length - 1;
-  navLinks.forEach((link, index) => {
-    if (index % navSections.length === current) link.setAttribute("aria-current", "true");
+  const targets = [...new Set(navLinks.map((link) => link.hash))].filter((hash) => isVisible($(hash)));
+  const passed = atEnd ? targets : targets.filter((hash) => $(hash).getBoundingClientRect().top <= line);
+  const current = passed.pop();
+  for (const link of navLinks) {
+    if (link.hash === current) link.setAttribute("aria-current", "true");
     else link.removeAttribute("aria-current");
-  });
+  }
 
   if (!routeTag.offsetParent) return;
   const top = route.getBoundingClientRect().top;
-  const stops = routeStops.map((stop) => {
+  const stops = routeStops.filter(isVisible).map((stop) => {
     const box = stop.getBoundingClientRect();
     return box.top + box.height / 2 - top;
   });
@@ -215,6 +221,9 @@ function queueScrollUpdate() {
 }
 addEventListener("scroll", queueScrollUpdate, { passive: true });
 new ResizeObserver(queueScrollUpdate).observe(document.body);
+new ResizeObserver(() => {
+  root.style.setProperty("--header-now", `${siteHeader.offsetHeight}px`);
+}).observe(siteHeader);
 
 /* ---------- Cảnh 3D ---------- */
 
@@ -223,7 +232,7 @@ const motionButton = $("#motion-button");
 
 async function startScene() {
   const canvas = $("#scene");
-  const compact = matchMedia("(max-width: 1023px)").matches;
+  const compact = matchMedia("(max-width: 63.99em)").matches;
   try {
     // Xin context trước: không có WebGL thì khỏi tải Three.js.
     const context = canvas.getContext("webgl2", { alpha: true, antialias: true, powerPreference: "low-power" });
@@ -274,13 +283,53 @@ function whenIdle(callback) {
   else setTimeout(callback, 200);
 }
 
+/* ---------- Mở link có #mục ---------- */
+
+// Script trong head của index.html theo dõi xem người xem đã tự cuộn chưa; xem giải thích ở đó.
+const follow = window.hashFollow;
+
+function settleHash() {
+  // Đã cuộn khỏi chỗ vừa đặt nhưng sự kiện scroll chưa kịp phát.
+  if (follow.active && follow.y !== null) follow.check();
+  if (!follow.active) return;
+  document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+  follow.y = scrollY;
+}
+
+/* ---------- Giữ vị trí khi tải lại ---------- */
+
+// Chrome lưu vị trí kèm phần tử neo; tải lại thì nó cuộn theo neo khi trang mới dựng một phần nên dừng gần đầu trang.
+// Tắt neo lúc rời trang để Chrome chỉ lưu số đo cuộn.
+addEventListener("pagehide", () => {
+  root.style.overflowAnchor = "none";
+  root.getBoundingClientRect(); // buộc áp dụng ngay, trước khi vị trí được lưu
+});
+addEventListener("pageshow", (event) => {
+  if (event.persisted) root.style.overflowAnchor = "";
+});
+
 /* ---------- Khởi động ---------- */
+
+const pageLoaded = new Promise((resolve) => {
+  if (document.readyState === "complete") resolve();
+  else addEventListener("load", resolve, { once: true });
+});
 
 applyLang();
 updateScroll();
-loadProjects("./projects.json").then((loaded) => {
+settleHash();
+
+const layoutSettled = pageLoaded.then(() => document.fonts.ready).then(() => {
+  settleHash();
+  root.classList.add("smooth");
+});
+const projectsSettled = loadProjects("./projects.json").then((loaded) => {
+  // Xét trước khi dựng thẻ: dựng xong trang dài ra, không còn biết vị trí cũ do ai đặt.
+  if (follow.active) follow.check();
   projects = loaded;
   renderProjects();
+  settleHash();
+  updateScroll();
 });
-if (document.readyState === "complete") whenIdle(startScene);
-else addEventListener("load", () => whenIdle(startScene), { once: true });
+Promise.all([layoutSettled, projectsSettled]).then(follow.stop);
+pageLoaded.then(() => whenIdle(startScene));

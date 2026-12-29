@@ -62,9 +62,9 @@ Trang hiện dự án theo đúng thứ tự trong file. Muốn dự án nào l�
 
 Repo và trang đều công khai. Không ghi địa chỉ IP, sơ đồ mạng, cấu hình hay thông tin nội bộ của khách hàng.
 
-## Thêm rồi mà trang vẫn hiện "Projects coming soon"
+## Thêm rồi mà không thấy mục Projects
 
-File sai cú pháp thì trang bỏ qua cả danh sách, các phần khác của CV vẫn hiện bình thường. Lỗi hay gặp:
+Khi chưa có dự án hợp lệ, trang ẩn cả mục Projects lẫn link trên menu. Có dự án thì mục tự hiện. File sai cú pháp cũng bị coi là chưa có dự án, các phần khác của CV vẫn hiện bình thường. Lỗi hay gặp:
 
 - Thừa dấu phẩy sau mục cuối: `"tech": ["Python"], }`. Bỏ dấu phẩy trước `}` hoặc `]`.
 - Thiếu dấu phẩy giữa hai dự án: `} {` phải là `}, {`.
@@ -81,7 +81,14 @@ Kiểm tra nhanh: dán nội dung file vào https://jsonlint.com, trang này ch�
 2. Chọn bản còn chạy tốt, bấm `...` rồi **View file**, chép toàn bộ nội dung.
 3. Quay lại `projects.json` ở nhánh `main`, bấm bút chì, dán đè, **Commit changes**.
 
-Muốn về trạng thái chưa có dự án: để nội dung file là `[]`.
+Muốn về trạng thái chưa có dự án (ẩn mục Projects): để nội dung file là `[]`.
+
+## Gửi link đúng ngôn ngữ
+
+- Tiếng Anh: https://koneyduybui.github.io/cv/?lang=en
+- Tiếng Việt: https://koneyduybui.github.io/cv/?lang=vi
+
+Nên gửi link có `?lang=`: nó được ưu tiên hơn lựa chọn đã lưu trên máy người nhận. Bấm VI trên trang thì địa chỉ tự có `?lang=vi`, chép là gửi được. Bấm EN thì địa chỉ không có tham số: người mở lần đầu thấy tiếng Anh, nhưng người từng chọn VI vẫn thấy tiếng Việt, nên hãy tự thêm `?lang=en`.
 
 ## Cập nhật CV
 
@@ -90,6 +97,7 @@ Muốn về trạng thái chưa có dự án: để nội dung file là `[]`.
   - `CV_BuiLeNgocDuy_2026_VI.pdf` (tiếng Việt)
 - **Nội dung trang:** sửa trong `index.html`. Mỗi câu có hai bản: `data-l="en"` và `data-l="vi"`. Sửa cả hai, và sửa PDF cho khớp.
 - **Nhãn menu:** nav có hai bản trong `index.html` (`site-nav` cho máy tính, `site-menu` cho điện thoại). Sửa cả hai.
+- **Hình khi chia sẻ link:** `assets/og.png` (1200x630) có ghi tên, chức danh và dòng chuyên môn. Đổi một trong ba thì phải làm lại hình này và sửa `og:image:alt` ở phần đầu `index.html`.
 - **Tiêu đề tab và mô tả trang:** sửa ở `js/i18n.js`, bản tiếng Anh còn nằm ở phần đầu `index.html`.
 
 ## Chạy thử trên máy
@@ -114,12 +122,13 @@ npm test
 | Đường dẫn | Nội dung |
 |---|---|
 | `index.html` | Toàn bộ nội dung CV, hai ngôn ngữ |
+| `404.html` | Trang báo sai địa chỉ |
 | `projects.json` | Danh sách dự án |
 | `css/style.css` | Giao diện |
 | `js/main.js` | Đổi ngôn ngữ, menu, thẻ dự án, khởi động cảnh 3D |
 | `js/i18n.js`, `js/projects.js` | Logic thuần, có test |
 | `js/scene.js`, `js/fit.js` | Cảnh 3D và cách căn camera (`fit.js` có test) |
-| `assets/` | PDF, font, hình tĩnh thay cho 3D, biểu tượng tab |
+| `assets/` | PDF, font, hình tĩnh thay cho 3D, hình chia sẻ, biểu tượng tab |
 | `vendor/` | Three.js 0.185.1 (giấy phép MIT) |
 
 Font Barlow Semi Condensed và Be Vietnam Pro dùng giấy phép SIL OFL 1.1, bản đầy đủ nằm trong `assets/fonts/`.
