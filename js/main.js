@@ -190,7 +190,9 @@ function updateScroll() {
   const atEnd = scrollY + innerHeight >= root.scrollHeight - 2;
   const targets = [...new Set(navLinks.map((link) => link.hash))].filter((hash) => isVisible($(hash)));
   const passed = atEnd ? targets : targets.filter((hash) => $(hash).getBoundingClientRect().top <= line);
-  const current = passed.pop();
+  // Hết trang thì mục vừa chọn có thể không lên tới đầu màn hình; vẫn tô sáng nó nếu còn thấy tiêu đề.
+  const chosen = atEnd && targets.find((hash) => hash === location.hash && $(hash).getBoundingClientRect().top >= 0);
+  const current = chosen || passed.pop();
   for (const link of navLinks) {
     if (link.hash === current) link.setAttribute("aria-current", "true");
     else link.removeAttribute("aria-current");
@@ -220,6 +222,7 @@ function queueScrollUpdate() {
   });
 }
 addEventListener("scroll", queueScrollUpdate, { passive: true });
+addEventListener("hashchange", queueScrollUpdate); // chọn mục khác khi đang ở cuối trang thì không có sự kiện scroll
 new ResizeObserver(queueScrollUpdate).observe(document.body);
 new ResizeObserver(() => {
   root.style.setProperty("--header-now", `${siteHeader.offsetHeight}px`);
