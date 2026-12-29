@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bui Le Ngoc Duy – IT Engineer</title>
+  <meta name="description" content="IT engineer working on airport network infrastructure in Vietnam.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bui Le Ngoc Duy – IT Engineer">
+  <meta property="og:description" content="IT engineer working on airport network infrastructure in Vietnam.">
+  <meta name="theme-color" content="#1F3A52">
+  <script>
+    // Chạy trước khi vẽ để không nháy sai ngôn ngữ. Logic phải khớp js/i18n.js.
+    document.documentElement.classList.add("js");
+    try { if (localStorage.getItem("cv-lang") === "vi") document.documentElement.lang = "vi"; } catch (e) {}
+  </script>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/fonts/barlow-semi-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/be-vietnam-pro-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="modulepreload" href="./js/i18n.js">
+  <link rel="modulepreload" href="./js/projects.js">
+  <script type="module" src="./js/main.js" onerror="document.documentElement.classList.remove('js')"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main"><span data-l="en">Skip to content</span><span data-l="vi">Bỏ qua đến nội dung</span></a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#top"><span data-l="en">Bui Le Ngoc Duy</span><span data-l="vi">Bùi Lê Ngọc Duy</span></a>
+      <nav class="site-nav" aria-label="Menu">
+        <ul>
+          <li><a href="#about"><span data-l="en">About</span><span data-l="vi">Giới thiệu</span></a></li>
+          <li><a href="#skills"><span data-l="en">Skills</span><span data-l="vi">Kỹ năng</span></a></li>
+          <li><a href="#experience"><span data-l="en">Experience</span><span data-l="vi">Kinh nghiệm</span></a></li>
+          <li><a href="#education"><span data-l="en">Education</span><span data-l="vi">Học vấn</span></a></li>
+          <li><a href="#projects"><span data-l="en">Projects</span><span data-l="vi">Dự án</span></a></li>
+          <li><a href="#contact"><span data-l="en">Contact</span><span data-l="vi">Liên hệ</span></a></li>
+        </ul>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language" data-label-en="Language" data-label-vi="Ngôn ngữ">
+        <button type="button" data-set-lang="en" aria-pressed="true" lang="en">EN</button>
+        <button type="button" data-set-lang="vi" aria-pressed="false" lang="vi">VI</button>
+      </div>
+      <button type="button" class="menu-button" id="menu-button" aria-expanded="false" aria-controls="site-menu">
+        <span class="when-closed">Menu</span>
+        <span class="when-open"><span data-l="en">Close</span><span data-l="vi">Đóng</span></span>
+      </button>
+      <div class="site-menu" id="site-menu">
+        <nav aria-label="Menu">
+          <ul>
+            <li><a href="#about"><span data-l="en">About</span><span data-l="vi">Giới thiệu</span></a></li>
+            <li><a href="#skills"><span data-l="en">Skills</span><span data-l="vi">Kỹ năng</span></a></li>
+            <li><a href="#experience"><span data-l="en">Experience</span><span data-l="vi">Kinh nghiệm</span></a></li>
+            <li><a href="#education"><span data-l="en">Education</span><span data-l="vi">Học vấn</span></a></li>
+            <li><a href="#projects"><span data-l="en">Projects</span><span data-l="vi">Dự án</span></a></li>
+            <li><a href="#contact"><span data-l="en">Contact</span><span data-l="vi">Liên hệ</span></a></li>
+          </ul>
+        </nav>
+        <a class="menu-download" href="./assets/CV_BuiLeNgocDuy_2026.pdf" data-pdf-en="./assets/CV_BuiLeNgocDuy_2026.pdf" data-pdf-vi="./assets/CV_BuiLeNgocDuy_2026_VI.pdf" download><span data-l="en">Download CV</span><span data-l="vi">Tải CV</span></a>
+      </div>
+      <a class="header-download" href="./assets/CV_BuiLeNgocDuy_2026.pdf" data-pdf-en="./assets/CV_BuiLeNgocDuy_2026.pdf" data-pdf-vi="./assets/CV_BuiLeNgocDuy_2026_VI.pdf" download><span data-l="en">Download CV</span><span data-l="vi">Tải CV</span></a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" id="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <h1><span data-l="en">Bui Le Ngoc Duy</span><span data-l="vi">Bùi Lê Ngọc Duy</span></h1>
+          <p class="role"><span data-l="en">Information Technology Engineer</span><span data-l="vi">Kỹ sư Công nghệ thông tin</span></p>
+          <p class="location"><span data-l="en">Ho Chi Minh City, Vietnam</span><span data-l="vi">TP. Hồ Chí Minh, Việt Nam</span></p>
+          <div class="actions">
+            <a class="button button-primary" href="./assets/CV_BuiLeNgocDuy_2026.pdf" data-pdf-en="./assets/CV_BuiLeNgocDuy_2026.pdf" data-pdf-vi="./assets/CV_BuiLeNgocDuy_2026_VI.pdf" download><span data-l="en">Download CV</span><span data-l="vi">Tải CV</span></a>
+            <a class="button button-outline" href="#contact"><span data-l="en">Contact</span><span data-l="vi">Liên hệ</span></a>
+          </div>
+        </div>
+        <div class="stage" id="stage">
+          <picture aria-hidden="true">
+            <source media="(max-width: 1023px)" srcset="./assets/scene-phone.svg">
+            <img class="stage-still" src="./assets/scene.svg" alt="">
+          </picture>
+          <canvas id="scene" aria-hidden="true"></canvas>
+          <button type="button" class="motion-button" id="motion-button" data-playing="true" hidden>
+            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+            <span class="visually-hidden label-pause"><span data-l="en">Pause animation</span><span data-l="vi">Tạm dừng chuyển động</span></span>
+            <span class="visually-hidden label-play"><span data-l="en">Play animation</span><span data-l="vi">Chạy lại chuyển động</span></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="route" id="route">
+      <span class="route-tag" id="route-tag" aria-hidden="true"></span>
+
+      <section class="section" id="about">
+        <div class="wrap section-grid">
+          <h2><span class="route-stop" aria-hidden="true"></span><span data-l="en">About</span><span data-l="vi">Giới thiệu</span></h2>
+          <div class="about-text">
+            <p data-l="en">I am an IT engineer with nearly three years of experience designing and deploying network infrastructure for airport projects. At APME CORP, I work on the networks behind the baggage handling systems at Tan Son Nhat, Noi Bai, and Long Thanh airports, from design and vendor coordination through to deployment. That work includes migrating legacy Cisco networks and managing Palo Alto firewalls, and I also look after the company's internal network and storage. Before APME, I interned as a cloud engineer, working with AWS and Terraform.</p>
+            <p data-l="vi">Tôi là kỹ sư CNTT với gần ba năm kinh nghiệm thiết kế và triển khai hạ tầng mạng cho các dự án sân bay. Tại APME CORP, tôi làm hạ tầng mạng cho hệ thống xử lý hành lý ở sân bay Tân Sơn Nhất, Nội Bài và Long Thành, tham gia từ khâu thiết kế, phối hợp với nhà cung cấp cho đến khi triển khai. Công việc bao gồm chuyển đổi các hệ thống mạng Cisco cũ và quản lý firewall Palo Alto, bên cạnh việc chăm lo mạng nội bộ và hệ thống lưu trữ của công ty. Trước đó, tôi thực tập ở vị trí kỹ sư cloud, làm việc với AWS và Terraform.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="skills">
+        <div class="wrap section-grid">
+          <h2><span class="route-stop" aria-hidden="true"></span><span data-l="en">Skills</span><span data-l="vi">Kỹ năng</span></h2>
+          <div class="skills">
+          <div class="skill-row">
+            <h3><span data-l="en">Networking and Security</span><span data-l="vi">Mạng và bảo mật</span></h3>
+            <ul data-l="en">
+              <li>Cisco networking</li>
+              <li>Palo Alto Networks firewalls</li>
+              <li>network design and migration</li>
+            </ul>
+            <ul data-l="vi">
+              <li>Mạng Cisco</li>
+              <li>firewall Palo Alto Networks</li>
+              <li>thiết kế và chuyển đổi hệ thống mạng</li>
+            </ul>
+          </div>
+          <div class="skill-row">
+            <h3><span data-l="en">Airport Systems</span><span data-l="vi">Hệ thống sân bay</span></h3>
+            <ul data-l="en">
+              <li>Baggage Handling Systems (BHS)</li>
+              <li>self check-in kiosks</li>
+              <li>Self Bag-Drop (SBD)</li>
+              <li>e-gates</li>
+            </ul>
+            <ul data-l="vi">
+              <li>Hệ thống xử lý hành lý (BHS)</li>
+              <li>kiosk tự làm thủ tục</li>
+              <li>quầy tự gửi hành lý (SBD)</li>
+              <li>e-gate</li>
+            </ul>
+          </div>
+          <div class="skill-row">
+            <h3><span data-l="en">Infrastructure</span><span data-l="vi">Hạ tầng</span></h3>
+            <ul data-l="en">
+              <li>NAS/SAN storage</li>
+              <li>system monitoring</li>
+              <li>troubleshooting</li>
+              <li>IT asset management</li>
+            </ul>
+            <ul data-l="vi">
+              <li>Lưu trữ NAS/SAN</li>
+              <li>giám sát hệ thống</li>
+              <li>xử lý sự cố</li>
+              <li>quản lý tài sản CNTT</li>
+            </ul>
+          </div>
+          <div class="skill-row">
+            <h3><span data-l="en">Cloud and Automation</span><span data-l="vi">Cloud và tự động hóa</span></h3>
+            <ul data-l="en">
+              <li>AWS (EC2, VPC)</li>
+              <li>Terraform</li>
+              <li>Python</li>
+              <li>Git/GitHub</li>
+            </ul>
+            <ul data-l="vi">
+              <li>AWS (EC2, VPC)</li>
+              <li>Terraform</li>
+              <li>Python</li>
+              <li>Git/GitHub</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="experience">
+        <div class="wrap section-grid">
+          <h2><span class="route-stop" aria-hidden="true"></span><span data-l="en">Experience</span><span data-l="vi">Kinh nghiệm làm việc</span></h2>
+          <div>
+            <p class="airports-title" id="airports-title"><span data-l="en">Airport projects</span><span data-l="vi">Dự án sân bay</span></p>
+            <ol class="airports" aria-labelledby="airports-title">
+              <li><span data-l="en">Tan Son Nhat · T3</span><span data-l="vi">Tân Sơn Nhất · T3</span></li>
+              <li><span data-l="en">Noi Bai · T2</span><span data-l="vi">Nội Bài · T2</span></li>
+              <li><span data-l="en">Long Thanh</span><span data-l="vi">Long Thành</span></li>
+            </ol>
+          <article class="job">
+            <h3><span data-l="en">Information Technology Engineer, APME CORP</span><span data-l="vi">Kỹ sư Công nghệ thông tin, APME CORP</span></h3>
+            <p class="meta">
+              <span><span data-l="en">March 2024 - Present</span><span data-l="vi">03/2024 - Hiện tại</span></span>
+              <span class="meta-separator">|</span>
+              <span><span data-l="en">Ho Chi Minh City, Vietnam</span><span data-l="vi">TP. Hồ Chí Minh, Việt Nam</span></span>
+            </p>
+            <ul class="bullets" data-l="en">
+              <li>Design, coordinate, and deploy network infrastructure for Baggage Handling Systems at Tan Son Nhat Airport Terminal 3, Noi Bai International Airport Terminal 2, and Long Thanh International Airport.</li>
+              <li>Implement and manage Palo Alto Networks firewalls to secure airport networks.</li>
+              <li>Migrate legacy Cisco environments to high-performance infrastructure, coordinating directly with vendors, including Vanderlande, to meet client requirements.</li>
+              <li>Install and deploy self check-in kiosks, Self Bag-Drop units, and e-gates.</li>
+              <li>Manage and optimize the internal network and NAS/SAN storage; monitor system health and troubleshoot issues to support 24/7 operations.</li>
+              <li>Plan, procure, and manage company hardware and software throughout the asset lifecycle.</li>
+            </ul>
+            <ul class="bullets" data-l="vi">
+              <li>Thiết kế, điều phối và triển khai hạ tầng mạng cho hệ thống xử lý hành lý tại Nhà ga T3 sân bay Tân Sơn Nhất, Nhà ga T2 sân bay quốc tế Nội Bài và sân bay quốc tế Long Thành.</li>
+              <li>Triển khai và quản lý firewall Palo Alto Networks để bảo vệ mạng sân bay.</li>
+              <li>Chuyển đổi hệ thống mạng Cisco cũ sang hạ tầng hiệu năng cao, phối hợp trực tiếp với các nhà cung cấp, trong đó có Vanderlande, để đáp ứng yêu cầu của khách hàng.</li>
+              <li>Lắp đặt và triển khai kiosk tự làm thủ tục, quầy tự gửi hành lý và e-gate.</li>
+              <li>Quản lý và tối ưu mạng nội bộ, hệ thống lưu trữ NAS/SAN; giám sát tình trạng hệ thống và xử lý sự cố để hỗ trợ vận hành 24/7.</li>
+              <li>Lập kế hoạch, mua sắm và quản lý phần cứng, phần mềm của công ty trong suốt vòng đời tài sản.</li>
+            </ul>
+          </article>
+          <article class="job">
+            <h3><span data-l="en">Cloud Engineer Intern, eCloudvalley Vietnam</span><span data-l="vi">Thực tập sinh Kỹ sư Cloud, eCloudvalley Vietnam</span></h3>
+            <p class="meta">
+              <span><span data-l="en">May 2023 - August 2023</span><span data-l="vi">05/2023 - 08/2023</span></span>
+              <span class="meta-separator">|</span>
+              <span><span data-l="en">Vietnam</span><span data-l="vi">Việt Nam</span></span>
+            </p>
+            <ul class="bullets" data-l="en">
+              <li>Designed and deployed systems on Amazon Web Services (AWS), using services including EC2 and VPC.</li>
+              <li>Provisioned and managed AWS services with Terraform.</li>
+            </ul>
+            <ul class="bullets" data-l="vi">
+              <li>Thiết kế và triển khai hệ thống trên Amazon Web Services (AWS), sử dụng các dịch vụ như EC2 và VPC.</li>
+              <li>Khởi tạo và quản lý các dịch vụ AWS bằng Terraform.</li>
+            </ul>
+          </article>
+          </div>
+        </div>
+      </section>
+
+      <div class="section">
+        <div class="wrap section-pair">
+          <section id="education">
+            <h2><span class="route-stop" aria-hidden="true"></span><span data-l="en">Education</span><span data-l="vi">Học vấn</span></h2>
+            <h3><span data-l="en">Posts and Telecommunications Institute of Technology</span><span data-l="vi">Học viện Công nghệ Bưu chính Viễn thông</span></h3>
+            <p class="meta">
+              <span><span data-l="en">Engineer's degree, Electronics and Telecommunications Engineering</span><span data-l="vi">Bằng Kỹ sư, ngành Kỹ thuật Điện tử - Viễn thông</span></span>
+              <span class="meta-separator">|</span>
+              <span>2019 - 2024</span>
+            </p>
+          </section>
+          <section id="courses">
+            <h2><span data-l="en">Courses</span><span data-l="vi">Khóa học</span></h2>
+            <ul class="bullets" lang="en">
+              <li>The Bits and Bytes of Computer Networking</li>
+              <li>System Administration and IT Infrastructure Services</li>
+              <li>Terraform for Beginners (Udemy Labs)</li>
+              <li>Introduction to Git and GitHub</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <section class="section" id="projects">
+        <div class="wrap section-grid">
+          <h2><span class="route-stop" aria-hidden="true"></span><span data-l="en">Projects</span><span data-l="vi">Dự án</span></h2>
+          <div class="project-area" id="project-area">
+            <p class="project-note project-loading"><span data-l="en">Loading projects…</span><span data-l="vi">Đang tải dự án…</span></p>
+            <p class="project-note project-empty"><span data-l="en">Projects coming soon</span><span data-l="vi">Dự án sẽ được cập nhật</span></p>
+            <ul class="project-list" id="project-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section contact" id="contact">
+        <div class="wrap section-grid">
+          <h2><span class="route-stop" aria-hidden="true"></span><span data-l="en">Contact</span><span data-l="vi">Liên hệ</span></h2>
+          <div>
+            <ul class="contact-list">
+              <li><a href="tel:+84359787544">
+                <span class="contact-label"><span data-l="en">Phone</span><span data-l="vi">Điện thoại</span></span>
+                <span class="contact-value">+84 359 787 544</span>
+              </a></li>
+              <li><a href="mailto:builengocduy300901@gmail.com">
+                <span class="contact-label">Email</span>
+                <span class="contact-value">builengocduy300901@gmail.com</span>
+              </a></li>
+              <li><a href="https://www.linkedin.com/in/duybui309" target="_blank" rel="noopener noreferrer">
+                <span class="contact-label">LinkedIn</span>
+                <span class="contact-value">linkedin.com/in/duybui309 <span class="visually-hidden"><span data-l="en">(opens in a new tab)</span><span data-l="vi">(mở trong tab mới)</span></span></span>
+              </a></li>
+            </ul>
+            <a class="button button-primary" href="./assets/CV_BuiLeNgocDuy_2026.pdf" data-pdf-en="./assets/CV_BuiLeNgocDuy_2026.pdf" data-pdf-vi="./assets/CV_BuiLeNgocDuy_2026_VI.pdf" download><span data-l="en">Download CV</span><span data-l="vi">Tải CV</span></a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
