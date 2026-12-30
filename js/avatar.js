@@ -1,4 +1,4 @@
-// Nhân vật 3D đứng giữa băng chuyền: tóc ngắn, kính râm, áo đỏ sọc vai trắng, quần đùi đen, giơ ngón cái.
+// Nhân vật 3D đứng giữa băng chuyền: tóc ngắn, kính râm, áo đỏ sọc vai trắng có huy hiệu, quần đùi đen, giơ ngón cái.
 // Kích thước viết theo mét của người thật (đầu hơi to cho dễ nhận), sau đó phóng cả nhóm bằng SCALE.
 import {
   BoxGeometry,
@@ -14,6 +14,8 @@ import {
   Mesh,
   MeshLambertMaterial,
   Quaternion,
+  Shape,
+  ShapeGeometry,
   SphereGeometry,
   TorusGeometry,
   Vector2,
@@ -59,25 +61,62 @@ function limb(from, to, radiusFrom, radiusTo, color, sides = 10) {
   return { geometry: geometry.applyMatrix4(matrix), color };
 }
 
-const ball = (at, size, color, turn) => place(new SphereGeometry(1, 14, 10), color, { at, size, turn });
+// Khối nhỏ dùng ít mặt hơn vì nhìn không ra khác biệt.
+function ball(at, size, color, turn) {
+  const small = Math.max(...size) < 0.07;
+  return place(new SphereGeometry(1, small ? 8 : 12, small ? 6 : 9), color, { at, size, turn });
+}
+
+// Huy hiệu Manchester United giản lược: khiên vàng viền đỏ, hai dải ruy băng, thuyền buồm và quỷ đỏ cầm đinh ba.
+// Vẽ phẳng trong khung rộng khoảng 1, mỗi lớp nhô ra một chút để không lẫn vào nhau.
+const CREST = [
+  [YELLOW, [[-0.4, 0.44], [0.4, 0.44], [0.44, 0.1], [0.36, -0.24], [0.2, -0.46], [0, -0.58], [-0.2, -0.46], [-0.36, -0.24], [-0.44, 0.1]]],
+  [SHIRT, [[-0.33, 0.37], [0.33, 0.37], [0.36, 0.09], [0.29, -0.2], [0.16, -0.38], [0, -0.48], [-0.16, -0.38], [-0.29, -0.2], [-0.36, 0.09]]],
+  // Ruy băng trên và dưới
+  [YELLOW, [[-0.56, 0.34], [-0.3, 0.46], [0, 0.5], [0.3, 0.46], [0.56, 0.34], [0.52, 0.56], [0.3, 0.66], [0, 0.7], [-0.3, 0.66], [-0.52, 0.56]]],
+  [YELLOW, [[-0.52, -0.3], [-0.28, -0.5], [0, -0.58], [0.28, -0.5], [0.52, -0.3], [0.56, -0.5], [0.3, -0.72], [0, -0.8], [-0.3, -0.72], [-0.56, -0.5]]],
+  // Thuyền: thân và hai buồm
+  [YELLOW, [[-0.2, 0.2], [0.2, 0.2], [0.13, 0.12], [-0.13, 0.12]]],
+  [YELLOW, [[-0.14, 0.22], [-0.01, 0.22], [-0.01, 0.35]]],
+  [YELLOW, [[0.02, 0.22], [0.14, 0.22], [0.02, 0.34]]],
+  // Quỷ: đầu có sừng, thân, hai chân, đuôi và đinh ba
+  [YELLOW, [[-0.08, 0.08], [-0.05, 0.03], [0.03, 0.03], [0.06, 0.08], [0.05, -0.05], [-0.07, -0.05]]],
+  [YELLOW, [[-0.09, -0.05], [0.07, -0.05], [0.05, -0.2], [0.1, -0.38], [0.03, -0.38], [-0.01, -0.24], [-0.06, -0.38], [-0.13, -0.38], [-0.07, -0.2]]],
+  [YELLOW, [[-0.09, -0.14], [-0.22, -0.2], [-0.2, -0.08], [-0.17, -0.15], [-0.09, -0.09]]],
+  [YELLOW, [[0.15, -0.34], [0.18, -0.34], [0.18, -0.02], [0.23, 0.0], [0.23, 0.07], [0.1, 0.07], [0.1, 0.0], [0.15, -0.02]]],
+];
+
+function crestParts() {
+  return CREST.map(([color, points], i) =>
+    place(new ShapeGeometry(new Shape(points.map(([x, y]) => new Vector2(x, y)))), color, {
+      at: [0.098, 1.335, 0.156 + Math.min(i, 3) * 0.0015],
+      turn: [-0.08, 0.26, 0],
+      size: [0.115, 0.1, 1],
+    }),
+  );
+}
 
 // Gộp mọi mảnh thành một lưới có màu theo đỉnh, để cả thân chỉ tốn một lệnh vẽ.
 function merge(parts) {
-  const positions = [];
-  const colors = [];
+  const total = parts.reduce((sum, { geometry }) => sum + geometry.index.count, 0);
+  const positions = new Float32Array(total * 3);
+  const colors = new Float32Array(total * 3);
   const tint = new Color();
+  let at = 0;
   for (const { geometry, color } of parts) {
-    const flat = geometry.index ? geometry.toNonIndexed() : geometry;
-    const array = flat.getAttribute("position").array;
+    const { array } = geometry.getAttribute("position");
     tint.set(color);
-    for (let i = 0; i < array.length; i += 3) {
-      positions.push(array[i], array[i + 1], array[i + 2]);
-      colors.push(tint.r, tint.g, tint.b);
+    for (const vertex of geometry.index.array) {
+      positions[at] = array[vertex * 3];
+      positions[at + 1] = array[vertex * 3 + 1];
+      positions[at + 2] = array[vertex * 3 + 2];
+      tint.toArray(colors, at);
+      at += 3;
     }
   }
   const merged = new BufferGeometry();
-  merged.setAttribute("position", new BufferAttribute(new Float32Array(positions), 3));
-  merged.setAttribute("color", new BufferAttribute(new Float32Array(colors), 3));
+  merged.setAttribute("position", new BufferAttribute(positions, 3));
+  merged.setAttribute("color", new BufferAttribute(colors, 3));
   return merged;
 }
 
@@ -128,6 +167,7 @@ function bodyParts() {
     // Tay giơ: phần trên khuỷu
     limb([0.3, 1.14, 0], ELBOW, 0.054, 0.05, SKIN),
     ball(ELBOW, [0.052, 0.052, 0.052], SKIN),
+    ...crestParts(),
   ];
   for (const side of [-1, 1]) {
     parts.push(
@@ -156,9 +196,9 @@ function bodyParts() {
 // Cẳng tay và nắm tay giơ ngón cái; gốc toạ độ ở khuỷu để xoay quanh đó.
 function forearmParts() {
   return [
-    limb([0, 0, 0], [-0.2, 0.11, 0.215], 0.05, 0.036, SKIN),
-    ball([-0.232, 0.128, 0.245], [0.056, 0.05, 0.05], SKIN),
-    place(new CapsuleGeometry(0.0185, 0.06, 3, 8), SKIN, { at: [-0.226, 0.2, 0.245], turn: [0, 0, -0.12] }),
+    limb([0, 0, 0], [-0.2, 0.05, 0.215], 0.05, 0.036, SKIN),
+    ball([-0.232, 0.062, 0.245], [0.056, 0.05, 0.05], SKIN),
+    place(new CapsuleGeometry(0.0185, 0.06, 3, 8), SKIN, { at: [-0.226, 0.134, 0.245], turn: [0, 0, -0.12] }),
   ];
 }
 

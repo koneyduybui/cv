@@ -247,7 +247,8 @@ async function startScene() {
       motionButton.hidden = !canMove || reducedMotion.matches;
       motionButton.dataset.playing = String(playing);
     };
-    const scene = createScene({
+    let lost = false;
+    const scene = await createScene({
       canvas,
       context,
       compact,
@@ -258,6 +259,7 @@ async function startScene() {
         syncButton();
       },
       onLost() {
+        lost = true;
         canMove = false;
         delete stage.dataset.ready;
         syncButton();
@@ -272,7 +274,7 @@ async function startScene() {
       scene.setReduced(reducedMotion.matches);
       syncButton();
     });
-    stage.dataset.ready = "true";
+    if (!lost) stage.dataset.ready = "true";
     syncButton();
   } catch {
     // Giữ hình SVG tĩnh.

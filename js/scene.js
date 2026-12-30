@@ -113,7 +113,7 @@ function bagGeometry() {
   return geometry.translate(0, 0, -z / 2 + bevel);
 }
 
-export function createScene({ canvas, context, compact, hero, reduced, onFreeze, onLost }) {
+export async function createScene({ canvas, context, compact, hero, reduced, onFreeze, onLost }) {
   const config = compact ? PHONE : DESKTOP;
   const renderer = new WebGLRenderer({ canvas, context, alpha: true, antialias: true });
   renderer.setClearColor(0x000000, 0);
@@ -384,6 +384,13 @@ export function createScene({ canvas, context, compact, hero, reduced, onFreeze,
     sync();
     onLost();
   });
+
+  // Biên dịch shader trước khung hình đầu và nhường luồng chính, để trang không khựng một nhịp dài.
+  // update() chạy trước vì màu của các nút mạng quyết định shader nào được dùng.
+  update(0, performance.now());
+  if (context.getExtension("KHR_parallel_shader_compile")) await renderer.compileAsync(scene, camera);
+  else await new Promise((done) => setTimeout(done));
+
   canvas.addEventListener("pointermove", (event) => {
     if (!finePointer.matches || event.pointerType === "touch") return;
     pointer.inside = true;
